@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SKILLPULSE AI – Prototype</title>
+<meta name="claude:search" content="SKILLPULSE AI is an interactive prototype of a predictive workforce skill platform for automotive dealer workshops. Users forecast skill demand 12–18 months ahead, check dealer readiness, find employee skill gaps, run practical certification, view a digital skill passport and test ROI scenarios. Dashboard style, synthetic data only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f4;--sf:#fff;--tx:#0f2238;--mu:#5b6b7e;--ac:#1f5fd6;--ok:#12906a;--wr:#d98a00;--rd:#cf3347;--bd:#d5dce5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1522;--sf:#142033;--tx:#e6edf6;--mu:#93a4b8;--ac:#5aa2ff;--ok:#2ecc95;--wr:#f2b134;--rd:#ff6b7d;--bd:#26364f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1522;--sf:#142033;--tx:#e6edf6;--mu:#93a4b8;--ac:#5aa2ff;--ok:#2ecc95;--wr:#f2b134;--rd:#ff6b7d;--bd:#26364f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,transparent),transparent 280px) no-repeat;color:var(--tx);font:15px/1.45 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:14px}
+h1{font-size:28px;margin:0;letter-spacing:-.025em;font-weight:780}h1:before{content:"";display:inline-block;width:36px;height:6px;margin-right:12px;vertical-align:middle;border-radius:3px;background:repeating-linear-gradient(90deg,var(--wr) 0 9px,transparent 9px 14px)}h3{margin:0 0 10px;font-size:15px;font-weight:650}
+.tag{display:inline-block;background:var(--wr);color:#111;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;margin-left:6px}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+button,select{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:6px 11px;cursor:pointer;margin:0 6px 8px 0}
+nav{position:relative}nav button{white-space:nowrap;margin:0;border-radius:999px;padding:7px 15px}button:hover{border-color:var(--ac);color:var(--ac)}nav button.on{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:650}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}input[type=range]{accent-color:var(--ac)}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:15px;margin-bottom:10px;box-shadow:0 1px 2px rgba(15,34,56,.06),0 8px 22px rgba(15,34,56,.06)}.g4 .c{border-top:3px solid var(--ac)}
+.g4,.g2,.g3{display:grid;gap:10px}.g4{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3 .c,.g4 .c,.g2 .c{margin:0}
+.kv{font-size:34px;font-weight:780;letter-spacing:-.03em;font-variant-numeric:tabular-nums}small,.m{color:var(--mu);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+.sc{overflow-x:auto}.lk{cursor:pointer}.lk:hover{background:var(--bg)}
+.b{display:inline-block;width:90px;height:8px;background:var(--bd);border-radius:4px;vertical-align:middle;flex:0 0 90px}.b i{display:block;height:100%;border-radius:4px}
+.r{display:flex;align-items:center;gap:10px;margin:7px 0}.r span:first-child{flex:1}
+.ck{display:block;margin:6px 0}.lg span{margin-right:12px;font-size:13px}
+li{margin:4px 0}#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+th{color:var(--mu);font-weight:600;font-size:12px;border-bottom:2px solid var(--tx)}tr:not(:first-child):hover td{background:color-mix(in srgb,var(--ac) 6%,transparent)}.bar{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}@media(prefers-reduced-motion:reduce){#ts{transition:none}}
+</style></head><body><main>
+<h1>SKILLPULSE AI <span class="tag">Synthetic data</span></h1>
+<p class="m">Right skill, right place, right time: predictive workforce readiness for dealer workshops. Illustrative prototype, no MSIL internal data.</p>
+<div class="bar"><label>Horizon: <b>M+<span id="tv">12</span></b> <input type="range" min="0" max="18" value="12" oninput="S.t=+this.value;$('#tv').textContent=S.t;go()"></label>
+<select onchange="S.sc=+this.value;go()"><option value=".7">Conservative adoption</option><option value="1" selected>Base adoption</option><option value="1.3">Accelerated adoption</option></select></div>
+<nav id="nv"></nav><div id="v"></div>
+<p class="m">Forecast here is a scenario S-curve (adoption × bays × skill intensity) with illustrative parameters. Production: gradient boosting and time-series models on real service, HR and technology-roadmap data, validated on rolling time windows with MAE/MAPE and intervals. No accuracy is claimed.</p>
+</main><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s);
+let seed=2026;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=["North","South","East","West"],LV=["None","Beginner","Intermediate","Advanced","Expert"];
+const RO=["Technician","Technician","Technician","Diagnostic specialist","Service advisor","Workshop supervisor"];
+const SK=[{n:"EV & high-voltage",m:11,mat:.8,k:.35},{n:"Hybrid systems",m:8,mat:1.6,k:.3},{n:"CNG systems",m:-4,mat:2.8,k:.4},{n:"ADAS calibration",m:12,mat:1,k:.3},{n:"Connected & telematics",m:4,mat:1.8,k:.4},{n:"Advanced diagnostics",m:6,mat:2,k:.5}];
+const CR=[["Safety and procedure",30],["Fault diagnosis",25],["Tool and instrument use",20],["Repair accuracy (first time right)",15],["Documentation and customer communication",10]];
+let S={t:12,sc:1,tab:"exec",dl:0,emp:null,sk:0,rg:0,ck:[0,0,0,0,0],so:0,log:[],nd:300,tp:10},D,E,H;
+function init(){seed=2026;D=[];E=[];H=[];for(let i=0;i<12;i++){const d={id:i,r:R[i%4],name:R[i%4]+" Dealer "+(1+(i/4|0)),bays:6+Math.floor(rnd()*9),b:rnd()*1.2-.5};D.push(d);
+const n=Math.round(d.bays*1.4);for(let j=0;j<n;j++)E.push({id:E.length,d:i,nm:"Emp-"+String(E.length+1).padStart(3,"0"),ro:RO[j%6],lv:SK.map(s=>Math.max(0,Math.min(4,Math.round(s.mat+d.b+(rnd()-.5)*3)))),ex:SK.map(()=>6+Math.floor(rnd()*19))})}}
+const sig=x=>1/(1+Math.exp(-x)),ad=(s,t,sc=S.sc)=>Math.min(1,sc*sig((t-s.m)/2.5)),rq=(d,s,t,sc)=>Math.ceil(d.bays*s.k*ad(s,t,sc)-1e-9);
+const isT=e=>e.ro=="Technician"||e.ro=="Diagnostic specialist",av=(d,i)=>E.filter(e=>e.d==d.id&&isT(e)&&e.lv[i]>=3).length;
+const gp=(d,i,t=S.t,sc=S.sc)=>Math.max(0,rq(d,SK[i],t,sc)-av(d,i));
+const rd=(d,t=S.t,sc=S.sc)=>{let a=0;SK.forEach((s,i)=>{const r=rq(d,s,t,sc);a+=r?Math.min(1,av(d,i)/r):1});return a/SK.length};
+const pct=v=>Math.round(v*100)+"%",col=v=>v>=.8?"var(--ok)":v>=.6?"var(--wr)":"var(--rd)",bar=(v,c)=>`<span class=b><i style="width:${Math.min(100,v*100)}%;background:${c||col(v)}"></i></span>`;
+const kp=(l,v,c)=>`<div class=c><small>${l}</small><div class=kv style="color:${c||"inherit"}">${v}</div></div>`;
+const sel=(k,o,cur)=>`<select onchange="S.${k}=+this.value;go()">${o.map(([v,l])=>`<option value=${v}${v==cur?" selected":""}>${l}</option>`).join("")}</select>`;
+const inr=v=>v>=1e7?"₹"+(v/1e7).toFixed(1)+" Cr":"₹"+(v/1e5).toFixed(1)+" L",hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).toUpperCase().padStart(8,"0")};
+function line(ss,w=600,h=220){const mx=Math.max(1,...ss.flatMap(s=>s.d)),p=28,n=ss[0].d.length,X=i=>p+i*(w-p-8)/(n-1),Y=v=>h-p-v/mx*(h-p-10);let g=`<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${p}" x2="${w-8}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)"/><text x="2" y="${Y(v)+4}" font-size="10" style="fill:var(--mu)">${Math.round(v)}</text>`}
+ss.forEach(s=>g+=`<polyline fill="none" style="stroke:${s.c}" stroke-width="2.5" ${s.dash?'stroke-dasharray="5 4"':""} points="${s.d.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`);
+for(let i=0;i<n;i+=3)g+=`<text x="${X(i)}" y="${h-8}" font-size="10" text-anchor="middle" style="fill:var(--mu)">M${i}</text>`;
+return g+`</svg><p class=lg>${ss.map(s=>`<span style="color:${s.c}">● ${s.n}</span>`).join("")}</p>`}
+function cur(){const es=E.filter(e=>e.d==S.dl);if(S.emp==null||E[S.emp].d!=S.dl)S.emp=es[0].id;return E[S.emp]}
+const pick=()=>{const es=E.filter(e=>e.d==S.dl);return sel("dl",D.map(d=>[d.id,d.name]),S.dl)+sel("emp",es.map(e=>[e.id,e.nm+" – "+e.ro]),cur().id)};
+const tg=e=>isT(e)?3:2,need=i=>ad(SK[i],S.t)>.2,gaps=e=>SK.map((s,i)=>({i,g:need(i)?Math.max(0,tg(e)-e.lv[i]):0,w:ad(s,S.t)})).filter(x=>x.g).sort((a,b)=>b.g*b.w-a.g*a.w);
+function exec(){const rs=D.map(d=>rd(d)),nat=rs.reduce((a,b)=>a+b)/rs.length,al=[];D.forEach(d=>SK.forEach((s,i)=>{const g=gp(d,i);if(g)al.push([g,d,i])}));al.sort((a,b)=>b[0]-a[0]);
+const tot=al.reduce((a,x)=>a+x[0],0),reg=R.map(r=>{const ds=D.filter(d=>d.r==r);return[r,ds.reduce((a,d)=>a+rd(d),0)/ds.length]});
+return`<div class=g4>${kp("Network readiness",pct(nat),col(nat))}${kp("Dealers below 60%",rs.filter(v=>v<.6).length+" of "+D.length)}${kp("Certified-technician gap",tot)}${kp("Technicians certified in 1+ skill",E.filter(isT).filter(e=>e.lv.some(l=>l>=3)).length)}</div><br>
+<div class=g2><div class=c><h3>Readiness by region at M+${S.t}</h3>${reg.map(x=>`<p class=r><span>${x[0]}</span>${bar(x[1])}<b>${pct(x[1])}</b></p>`).join("")}</div>
+<div class=c><h3>Top shortage alerts</h3>${al.slice(0,6).map(x=>`<p>⚠ ${x[1].name}: short by <b>${x[0]}</b> in ${SK[x[2]].n}</p>`).join("")||"No shortages at this horizon."}</div></div>`}
+function fc(){const i=S.sk,s=SK[i],N=Array.from({length:19},(_,t)=>t),sum=(t,c)=>D.reduce((a,d)=>a+rq(d,s,t,c),0),A=D.reduce((a,d)=>a+av(d,i),0);
+return sel("sk",SK.map((x,j)=>[j,x.n]),i)+`<div class=c><h3>${s.n}: certified technicians needed vs available</h3>${line([{n:"Conservative",c:"#8a97a8",dash:1,d:N.map(t=>sum(t,.7))},{n:"Base",c:"var(--ac)",d:N.map(t=>sum(t,1))},{n:"Accelerated",c:"var(--wr)",dash:1,d:N.map(t=>sum(t,1.3))},{n:"Available today",c:"var(--ok)",d:N.map(()=>A)}])}</div>
+<div class="c sc"><table><tr><th>Skill<th>Needed at M+${S.t}<th>Available<th>Gap</tr>${SK.map((x,j)=>{const n=D.reduce((a,d)=>a+rq(d,x,S.t,S.sc),0),a=D.reduce((a,d)=>a+av(d,j),0);return`<tr><td>${x.n}<td>${n}<td>${a}<td><b>${Math.max(0,n-a)}</b>`}).join("")}</table></div>`}
+function dl(){const ds=D.filter(d=>!S.rg||d.r==R[S.rg-1]).map(d=>({d,v:rd(d)})).sort((a,b)=>a.v-b.v);
+return sel("rg",[[0,"All regions"],...R.map((r,i)=>[i+1,r])],S.rg)+`<div class="c sc"><table><tr><th>Dealer<th>Bays<th>Technicians<th>Readiness<th>Weakest skill<th>Total gap</tr>${ds.map(({d,v})=>{const g=SK.map((s,i)=>gp(d,i)),w=g.indexOf(Math.max(...g));return`<tr class=lk onclick="S.dl=${d.id};S.emp=null;tab('em')"><td>${d.name}<td>${d.bays}<td>${E.filter(e=>e.d==d.id&&isT(e)).length}<td>${bar(v)} ${pct(v)}<td>${g[w]?SK[w].n:"–"}<td>${g.reduce((a,b)=>a+b)}`}).join("")}</table></div><p class=m>Tap a dealer to open its employees.</p>`}
+function em(){const p=pick(),e=cur();return p+`<div class=c><h3>${e.nm}, ${e.ro}, ${D[e.d].name}</h3>${SK.map((s,i)=>{const t=tg(e),g=need(i)?Math.max(0,t-e.lv[i]):0;return`<p class=r><span>${s.n}</span><span class=b><i style="width:${e.lv[i]*25}%;background:${g?"var(--wr)":"var(--ok)"}"></i></span><b>${LV[e.lv[i]]}${g?" → "+LV[t]:""}</b></p>`}).join("")}<p class=m>Target for this role: ${LV[tg(e)]}. A gap counts only where adoption passes 20% by M+${S.t}.</p></div>`}
+function ln(){const p=pick(),e=cur(),G=gaps(e);let h=0;const out=G.map((x,n)=>{let m="";for(let l=e.lv[x.i]+1;l<=tg(e);l++){h+=6*l;m+=`<li>${SK[x.i].n} L${l} (${LV[l]}): e-learning, bay practical, assessment. ${6*l} h${l>e.lv[x.i]+1?". Prerequisite: L"+(l-1):""}</li>`}return`<div class=c><h3>Priority ${n+1}: ${SK[x.i].n}</h3><ul>${m}</ul><button onclick="S.sk=${x.i};tab('asm')">Start assessment</button></div>`}).join("");
+return p+(out?`<p class=m>${G.length} skill(s), about ${h} hours, ordered by gap × adoption.</p>`+out:`<div class=c>No gaps at M+${S.t}. Schedule refresher training only.</div>`)}
+function firstGap(r,i){for(let t=0;t<=18;t++)if(D.some(d=>d.r==r&&gp(d,i,t)))return t;return 99}
+function pp(){return`<div class="c sc"><table><tr><th>Region<th>Gap at M+${S.t}<th>Upskillable<th>New talent needed<th>First shortage<th>Action</tr>${R.map(r=>{let g=0,c=0,tf=99;SK.forEach((s,i)=>{const gg=D.filter(d=>d.r==r).reduce((a,d)=>a+gp(d,i),0);if(gg){g+=gg;c+=E.filter(e=>isT(e)&&D[e.d].r==r&&e.lv[i]==2).length;tf=Math.min(tf,firstGap(r,i))}});const u=Math.floor(.6*Math.min(g,c)),n=g-u,st=Math.max(0,tf-9);
+return`<tr><td>${r}<td>${g}<td>${u}<td>${n}<td>${g?"M+"+tf:"–"}<td>${!g?"Monitor":n?(st?"Open ITI/ASEC intake by M+"+st:"Open ITI/ASEC intake now"):"Run upskilling cohort"}`}).join("")}</table></div><p class=m>Assumptions (illustrative): 60% of Intermediate-level technicians pass the next level; ITI/ASEC apprentice lead time 9 months. New talent = gap minus upskillable.</p>`}
+function ps(){const p=pick(),e=cur();return p+`<div class=c><h3>Digital Skill Passport: ${e.nm}</h3><p class=m>${e.ro}, ${D[e.d].name}. Demo checksums, not real credentials.</p><div class=g3>${SK.map((s,i)=>{const l=e.lv[i],ok=l>=3;return`<div class=c><b>${s.n}</b><br>${LV[l]}<br><span style="color:${ok?"var(--ok)":l?"var(--wr)":"var(--mu)"}">${ok?"Certified, expires in "+e.ex[i]+" months":l?"In progress":"Not started"}</span><br><small>${ok?"ID "+hs(e.nm+s.n+l+e.ex[i]):"No certificate"}</small></div>`}).join("")}</div><p>High-voltage work authorization: <b>${e.lv[0]>=3&&isT(e)?"Authorized":"Not authorized"}</b></p></div>
+<div class=c><h3>Assessment history</h3>${H.filter(x=>x.e==e.id).map(x=>`<p>${x.s}: score ${x.sc}, ${x.p?"passed":"not passed"}</p>`).join("")||"<p class=m>No assessments yet. Run one in the Assessment tab.</p>"}</div>`}
+function asm(){const p=pick(),e=cur(),i=S.sk,sc=CR.reduce((a,c,j)=>a+(S.ck[j]?c[1]:0),0);
+return p+sel("sk",SK.map((x,j)=>[j,x.n]),i)+`<div class=c><h3>Practical assessment: ${SK[i].n}, ${e.nm}</h3><p class=m>Current level ${LV[e.lv[i]]}. Pass mark 75 plus assessor sign-off.</p>${CR.map((c,j)=>`<label class=ck><input type=checkbox ${S.ck[j]?"checked":""} onchange="S.ck[${j}]=this.checked;go()"> ${c[0]} (${c[1]})</label>`).join("")}<label class=ck><input type=checkbox ${S.so?"checked":""} onchange="S.so=this.checked;go()"> Assessor sign-off (human approval)</label><p>Score: <b>${sc}</b> ${bar(sc/100)}</p><button onclick="sub()">Submit result</button></div>`}
+function sub(){const e=cur(),i=S.sk,sc=CR.reduce((a,c,j)=>a+(S.ck[j]?c[1]:0),0),ok=sc>=75&&S.so&&e.lv[i]<4;H.push({e:e.id,s:SK[i].n,sc,p:ok});if(ok){e.lv[i]++;e.ex[i]=24}S.ck=[0,0,0,0,0];S.so=0;toast(ok?"Certified. Passport updated.":"Not certified. Needs score 75+ and sign-off.");go()}
+const SC=[["Conservative",1.2,1,.5,1.2],["Expected",3,2.5,1.5,1],["Optimistic",4.5,4,2.5,.9]];
+function im(){const n=S.nd,T=n*S.tp,jobs=T*900,bill=T*6e5,rows=SC.map(([nm,f,p,r,m])=>{const b=jobs*f/100*1200+bill*p/100+T*r/100*1e5,pl=(3e7+n*1e5)*m,tr=T*15e3*m,op=.15*pl+2e3*T,inv=pl+tr,tot=inv+3*op;return[nm,inr(b),inr(inv),inr(op),Math.round((3*b-tot)/tot*100)+"%",b>op?Math.round(inv/((b-op)/12))+" months":"n/a"]});
+return`<div class=c><label>Dealers: <b>${n}</b> <input type=range min=20 max=500 step=10 value=${n} onchange="S.nd=+this.value;go()"></label><br><label>Technicians per dealer: <b>${S.tp}</b> <input type=range min=5 max=20 value=${S.tp} onchange="S.tp=+this.value;go()"></label><p class=m>Illustrative scale, not the actual MSIL network.</p></div>
+<div class="c sc"><table><tr><th><th>Conservative<th>Expected<th>Optimistic</tr>${["Annual benefit","Investment (platform + training)","Annual run cost","3-year ROI","Payback"].map((l,j)=>`<tr><td>${l}${rows.map(r=>"<td>"+r[j+1]).join("")}`).join("")}</table></div>
+<p class=m>Assumptions (illustrative): 900 jobs per technician per year; rework cost ₹1,200 per job; labour billing ₹6 L per technician per year; replacement cost ₹1 L per technician. Uplifts in first-time-right, productivity and retention: 1.2/1/0.5, 3/2.5/1.5 and 4.5/4/2.5 points. ROI = (3 × benefit − 3-year cost) ÷ 3-year cost. Skill gains support customer retention and repurchase but causation needs pilot evidence.</p>`}
+function e2e(){return sel("dl",D.map(d=>[d.id,d.name]),S.dl)+`<button onclick="run()">Run end-to-end (EV skill)</button><button onclick="init();S.log=[];S.emp=null;go()">Reset data</button>${S.log.map((x,i)=>`<div class=c><small>Step ${i+1}</small><br>${x}</div>`).join("")||"<p class=m>Technology trigger, forecast, shortage, gaps, training, assessment, passport, business impact.</p>"}`}
+function run(){const d=D[S.dl],i=0,s=SK[i],t=S.t,L=[],r=rq(d,s,t),a=av(d,i),g=Math.max(0,r-a),r0=rd(d);
+L.push(`Technology trigger (illustrative): ${s.n} service demand ramps along an S-curve, midpoint M+${s.m}.`,`Forecast: ${d.name} needs <b>${r}</b> certified technicians at M+${t} and has <b>${a}</b>.`,g?`Shortage: <b>${g}</b> short. Alert sent to dealer principal and regional lead.`:"No shortage at this horizon. Raise the horizon or adoption scenario.");
+const c=E.filter(e=>e.d==d.id&&isT(e)&&e.lv[i]<3).sort((x,y)=>y.lv[i]-x.lv[i]).slice(0,Math.max(g,1));
+L.push(`Gap analysis: ${c.map(e=>e.nm+" ("+LV[e.lv[i]]+")").join(", ")||"no candidates"}.`,`Learning plan: ${c.length} technician(s), about ${c.reduce((a,e)=>a+6*(e.lv[i]+1),0)} hours of modular training plus bay practicals.`);
+const res=c.map(e=>{const sc=62+Math.floor(rnd()*31),ok=sc>=75;H.push({e:e.id,s:s.n,sc,p:ok});if(ok){e.lv[i]++;e.ex[i]=24}return{e,sc,ok}});
+L.push(`Practical assessment (simulated, pass 75+): ${res.map(x=>x.e.nm+" "+x.sc+(x.ok?" passed":" retry")).join(", ")||"none"}.`,`Passport updated: ${res.filter(x=>x.ok&&x.e.lv[i]>=3).map(x=>x.e.nm+" ID "+hs(x.e.nm+s.n+x.e.lv[i]+24)).join(", ")||"no new certification yet (level advanced, not yet certified)"}.`);
+const r1=rd(d);L.push(`Impact: readiness ${pct(r0)} → ${pct(r1)}. Illustrative only: if full readiness is worth +3 points first-time-right, this is about +${((r1-r0)*3).toFixed(1)} points. No causation claimed.`);S.log=L;go()}
+const T=[["exec","Executive",exec],["fc","Demand forecast",fc],["dl","Dealer readiness",dl],["em","Skill gaps",em],["ln","Learning",ln],["pp","Talent pipeline",pp],["ps","Skill passport",ps],["asm","Assessment",asm],["im","Impact & ROI",im],["e2e","End-to-end demo",e2e]];
+function go(){document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.k==S.tab));$("#v").innerHTML=T.find(x=>x[0]==S.tab)[2]()}
+function tab(k){S.tab=k;go()}
+function toast(m){const t=$("#ts");t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2400)}
+$("#nv").innerHTML=T.map(x=>`<button data-k="${x[0]}" onclick="tab('${x[0]}')">${x[1]}</button>`).join("");init();go();
+</script></body></html>
